@@ -1,4 +1,4 @@
-|pypi| |build status| |pyver| |huckle| |hc| |hai|
+|pypi| |build status| |pyver| |huckle| |hc| |hai| |haillo|
 
 HCLI Core
 =========
@@ -37,17 +37,17 @@ Help shape HCLI and it's ecosystem by raising issues on github!
 Related HCLI Projects
 ---------------------
 
-- hcli-hc, a python package for an HCLI (hc) that can act both as a gcode streamer (e.g. for OpenBuilds Blackbox controller v1.1g) and CNC interface. In other words, this HCLI acts in the same capacity as the OpenBuilds CONTROL software and OpenBuilds Interface CNC Touch hardware to help control a GRBL v1.1g controlled CNC. [5]
+- hcli_hai, a python package wrapper for an HCLI (hai) that can interact with LLMs via terminal input and output streams. [5]
 
-- hcli-hai, a python package wrapper for an HCLI (hai) that can interact with LLMs via terminal input and output streams. [6]
+- haillo, is a pseudo-terminal multiplexer for hai (hcli_hai), the HCLI command line AI chat and agent application. [6]
 
-- hcli-hag, a python package wrapper for an HCLI (hag) a simple git HTTP hosting service. [6]
+- hcli_hc, a python package for an HCLI (hc) that can act both as a gcode streamer (e.g. for OpenBuilds Blackbox controller v1.1g) and CNC interface. In other words, this HCLI acts in the same capacity as the OpenBuilds CONTROL software and OpenBuilds Interface CNC Touch hardware to help control a GRBL v1.1g controlled CNC. [7]
 
-[5] https://github.com/cometaj2/hcli_hc
+[5] https://github.com/cometaj2/hcli_hai
 
-[6] https://github.com/cometaj2/hcli_hai
+[6] https://github.com/cometaj2/haillo
 
-[7] https://github.com/cometaj2/hcli_hag
+[7] https://github.com/cometaj2/hcli_hc
 
 Installation
 ------------
@@ -84,17 +84,18 @@ Note that no CLI is actually installed by Huckle. Huckle reads the HCLI semantic
 3rd Party HCLI Installation
 ---------------------------
 
-If you want to load a sample HCLI other than the default sample application, you can try loading one of the other sample HCLIs developped independently of HCLI Core. For example, the *hag* HCLI (hag is git's companion; a WSGI host service and HCLI to work with remote git repositories).
+If you want to load a sample HCLI other than the default sample application, you can try loading one of the other sample HCLIs developped independently of HCLI Core. For example, *hai* is an HCLI for interacting with Ollama (remote or local), xAI, or OpenAI models via terminal input and output streams.
 
 A folder path to any other 3rd party HCLI can be provided in the same way to the HCLI Connector, provided the 3rd party HCLI meets CLI interface (cli.py) and HCLI template (template.json) requirements:
 
 .. code-block:: console
 
-    pip install hcli-hag
-    pip install hcli-core
+    pip install hcli_hai
+    pip install hcli_core
     pip install gunicorn
     pip install huckle
-    gunicorn --workers=1 --threads=100 -b 0.0.0.0:8000 -b 0.0.0.0:9000 -b 0.0.0.0:10000 "hcli_core:connector(plugin_path=\"`hcli_hag path`\", config_path=\"./credentials\")"
+    hcli_core cli install `hcli_hai path`
+    hcli_core cli run hai | bash
 
 3rd Party HCLI Usage
 --------------------
@@ -130,6 +131,7 @@ Supports
     - nw    - a flexible IP Address Management (IPAM) service.
 - Support for use of any 3rd party HCLI code that meets CLI interface requirements and HCLI template requirements (i.e. see sample HCLIs).
 - Support large input and output streams as application/octet-stream.
+- Support passthrough of any media-type as a stream.
 - HTTP Basic Authentication.  See hcli_core help for details.
 - HCLI Core API Key (HCOAK) Authencitation. See hcli_core help for details.
 - Support HTTP API Problem Details [RFC9457] per spec to help with client-side STDERR output.
@@ -154,7 +156,7 @@ Artificial Intelligence
 
 HCLI naturally presents, via in-band documentation availability, as a highly discoverable semantic landscape that can be used to trivially extend the capabilities of conversational LLMs by providing a mature conceptual and practical alternative to Model Context Protocol (MCP) or function calls.
 
-This is explored via hcli_hai https://github.com/cometaj2/hcli_hai and haillo https://github.com/cometaj2/haillo
+This is specifically explored via hcli_hai https://github.com/cometaj2/hcli_hai and haillo https://github.com/cometaj2/haillo
 
 Security
 --------
@@ -197,3 +199,5 @@ Bugs
    :target: https://pypi.org/project/hcli-hc
 .. |hai| image:: https://img.shields.io/pypi/v/hcli-hai?label=hcli-hai
    :target: https://pypi.org/project/hcli-hai
+.. |haillo| image:: https://img.shields.io/pypi/v/haillo?label=haillo
+   :target: https://pypi.org/project/haillo
