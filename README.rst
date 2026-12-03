@@ -90,10 +90,10 @@ A folder path to any other 3rd party HCLI can be provided in the same way to the
 
 .. code-block:: console
 
-    pip install hcli_hai
     pip install hcli_core
     pip install gunicorn
     pip install huckle
+    pip install hcli_hai
     hcli_core cli install `hcli_hai path`
     hcli_core cli run hai | bash
 
