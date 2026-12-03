@@ -158,7 +158,10 @@ def cleanup():
     # Force kill any remaining processes
 
     #ps aux | grep '[g]unicorn' | awk '{print $2}' | xargs pkill -9 -f
-    pkill -9 -f 'gunicorn.*hcli_core:connector'
+    pkill -9 -f '[g]unicorn.*18080 hcli_core:connector'
+    pkill -9 -f '[g]unicorn.*19090 hcli_core:connector'
+    pkill -9 -f '[g]unicorn.*28000 hcli_core:connector'
+    pkill -9 -f '[g]unicorn.*29000 hcli_core:connector'
     """
 
     # Run cleanup and capture output

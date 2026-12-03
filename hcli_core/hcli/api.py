@@ -7,6 +7,7 @@ from hcli_core.hcli import execution
 from hcli_core.hcli import finalexecution
 from hcli_core.hcli import parameter
 from hcli_core.auth.cli.authenticator import requires_authentication, requires_authorization
+from hcli_core import result as r
 
 
 class RootApi:
@@ -67,10 +68,34 @@ class FinalExecutionApi:
         command = req.params['command']
 
         resp.content_type = "application/octet-stream"
-        resp.stream = finalexecution.FinalGetExecutionController(uid, command).serialize()
+        result = finalexecution.FinalGetExecutionController(uid, command).serialize()
+
+        if isinstance(result, r.CLIExecutionResult):
+            resp.content_type = result.content_type
+            for name, value in result.headers.items():
+                resp.set_header(name, value)
+            if result.status is not None:
+                resp.status = falcon.code_to_http_status(result.status)
+            resp.stream = result.stream
+        else:
+            # existing behavior, completely unchanged
+            resp.content_type = "application/octet-stream"
+            resp.stream = result
 
     def on_post(self, req, resp, uid):
         command = req.params['command']
 
         resp.content_type = "application/octet-stream"
-        resp.stream = finalexecution.FinalPostExecutionController(uid, command, req.stream).serialize()
+        result = finalexecution.FinalPostExecutionController(uid, command, req.stream).serialize()
+
+        if isinstance(result, r.CLIExecutionResult):
+            resp.content_type = result.content_type
+            for name, value in result.headers.items():
+                resp.set_header(name, value)
+            if result.status is not None:
+                resp.status = falcon.code_to_http_status(result.status)
+            resp.stream = result.stream
+        else:
+            # existing behavior, completely unchanged
+            resp.content_type = "application/octet-stream"
+            resp.stream = result

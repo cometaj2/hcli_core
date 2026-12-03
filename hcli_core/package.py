@@ -1,4 +1,4 @@
-__version__ = "5.0.0"
+__version__ = "5.1.0"
 dependencies = ["falcon==4.4.0",
                 "portalocker==4.4.2",
                 "huckle>=6.0.0,<7.0.0",
